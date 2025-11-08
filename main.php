@@ -9,7 +9,7 @@ $list->add("Mangga");
 $list->add("Semangka");
 $list->add("Pepaya");
 $list->remove("Jeruk");
-$list->remove("Mangga");
+$list->remove("Pisang");
 
 $queue = new MyQueue();
 $queue->add("Antrian 1");
@@ -20,7 +20,6 @@ $queue->add("Antrian 5");
 $queue->remove();
 $queue->remove();
 
-// Hash
 $hash = new MyHash();
 $hash->add([
     "nama" => "Finda Wulan",
@@ -28,23 +27,24 @@ $hash->add([
     "hobi" => "Nyanyi",
     "kampus" => "Unsoed"
 ]);
-$hash->remove("hobi");
-$hash->add(["alamat" => "bekasi", "angkatan" => 2024, "prodi" => "Teknik Komputer"]);
+$hash->remove("hobi"); // ini akan beneran hapus
+$hash->add([
+    "alamat" => "Bekasi",
+    "angkatan" => 2024,
+    "prodi" => "Teknik Komputer"
+]);
 
-// ==============================
-// OUTPUT KE TERMINAL
-// ==============================
-echo "==== LIST (Daftar Buah) ====\n";
+echo " LIST (Daftar Buah)\n";
 foreach ($list->getAll() as $item) {
     echo "- $item\n";
 }
 
-echo "\n==== QUEUE (Antrian) ====\n";
+echo "\nQUEUE (Antrian) \n";
 foreach ($queue->getAll() as $item) {
     echo "- $item\n";
 }
 
-echo "\n==== HASH / MAP (Data Mahasiswa) ====\n";
+echo "\n(Data Mahasiswa)\n";
 foreach ($hash->getAll() as $key => $value) {
     echo "$key : $value\n";
 }

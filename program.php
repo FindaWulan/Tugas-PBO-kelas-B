@@ -1,25 +1,19 @@
 <?php
-// ==============================
-// Interface dasar untuk struktur data
-// ==============================
 interface Collection {
-    public function add($value);
-    public function remove($value);
+    public function add($item);
+    public function remove($item);
     public function getAll();
 }
 
-// ==============================
-// Implementasi List
-// ==============================
 class MyList implements Collection {
     private $items = [];
 
-    public function add($value) {
-        $this->items[] = $value;
+    public function add($item) {
+        $this->items[] = $item;
     }
 
-    public function remove($value) {
-        $index = array_search($value, $this->items);
+    public function remove($item) {
+        $index = array_search($item, $this->items);
         if ($index !== false) {
             unset($this->items[$index]);
             $this->items = array_values($this->items);
@@ -31,17 +25,14 @@ class MyList implements Collection {
     }
 }
 
-// ==============================
-// Implementasi Queue
-// ==============================
 class MyQueue implements Collection {
     private $queue = [];
 
-    public function add($value) {
-        array_push($this->queue, $value);
+    public function add($item) {
+        array_push($this->queue, $item);
     }
 
-    public function remove($value = null) {
+    public function remove($item = null) {
         if (!empty($this->queue)) {
             array_shift($this->queue);
         }
@@ -52,28 +43,26 @@ class MyQueue implements Collection {
     }
 }
 
-// ==============================
-// Implementasi Hash / Map
-// ==============================
 class MyHash implements Collection {
-    private $map = [];
+    private $data = [];
 
-    public function add($value) {
-        if (is_array($value)) {
-            foreach ($value as $k => $v) {
-                $this->map[$k] = $v;
+    public function add($item) {
+        if (is_array($item)) {
+            foreach ($item as $key => $value) {
+                // Tambahkan data baru / timpa kalau key sama
+                $this->data[$key] = $value;
             }
         }
     }
 
-    public function remove($value) {
-        if (isset($this->map[$value])) {
-            unset($this->map[$value]);
+    public function remove($key) {
+        if (array_key_exists($key, $this->data)) {
+            unset($this->data[$key]);
         }
     }
 
     public function getAll() {
-        return $this->map;
+        return $this->data;
     }
 }
 ?>
